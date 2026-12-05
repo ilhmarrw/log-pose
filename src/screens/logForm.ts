@@ -59,7 +59,7 @@ export function fromSession(s: Session): FormState {
 const NUMBER = /^-?\d+(\.\d+)?$/
 
 /** '' → undefined; Indonesian keyboards type a comma for decimals. */
-function parseNumber(raw: string): number | undefined | 'invalid' {
+export function parseNumber(raw: string): number | undefined | 'invalid' {
   const v = raw.trim().replace(',', '.')
   if (v === '') return undefined
   return NUMBER.test(v) ? Number(v) : 'invalid'

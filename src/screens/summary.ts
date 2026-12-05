@@ -67,7 +67,7 @@ export function historyWeeks(sessions: Session[], goals: Goal[], today: ISODate)
     })
 }
 
-const LOCALE: Record<Lang, string> = { id: 'id-ID', en: 'en-GB' }
+export const LOCALE: Record<Lang, string> = { id: 'id-ID', en: 'en-GB' }
 
 /** "1 Des" or, with weekday, "Sel, 1 Des". Parsed as UTC so the day never shifts. */
 export function formatDay(d: ISODate, lang: Lang, weekday = false): string {

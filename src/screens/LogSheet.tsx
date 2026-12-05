@@ -1,10 +1,10 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { useLocation, useNavigate, useParams, useSearchParams } from 'react-router'
+import Field from '../components/Field'
 import ScaleInput from '../components/ScaleInput'
 import TypePicker from '../components/TypePicker'
 import { db } from '../db/db'
 import { ValidationError, deleteSession, saveSession } from '../db/repo'
-import type { Key } from '../i18n/dict'
 import { useT } from '../i18n/useT'
 import { localDate } from '../lib/dates'
 import { formatPace, paceSecPerKm, parseDuration } from '../lib/pace'
@@ -14,27 +14,6 @@ import { emptyForm, fromSession, toDraft, type FormState } from './logForm'
 
 const input =
   'w-full rounded-lg border border-slate-700 bg-slate-800 px-3 py-2.5 text-base text-slate-100 outline-none focus:border-sky-400'
-
-function Field({ label, error, required, hint, children }: {
-  label: string
-  error?: string
-  required?: boolean
-  hint?: string
-  children: ReactNode
-}) {
-  const { t } = useT()
-  return (
-    <div className="flex flex-col gap-1.5">
-      <span className="text-sm text-slate-300">
-        {label}
-        {required ? <span className="text-sky-400"> *</span> : <span className="text-slate-500"> · {t('common.optional')}</span>}
-      </span>
-      {children}
-      {hint && !error && <span className="text-xs text-slate-500">{hint}</span>}
-      {error && <span className="text-xs text-red-400">{t(error as Key)}</span>}
-    </div>
-  )
-}
 
 const STATUSES: Status[] = ['done', 'modified', 'skipped']
 

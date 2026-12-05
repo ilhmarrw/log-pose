@@ -6,7 +6,7 @@ import TabBar from './components/TabBar'
 import { useT } from './i18n/useT'
 import History from './screens/History'
 import LogSheet from './screens/LogSheet'
-import Placeholder from './screens/Placeholder'
+import Settings from './screens/Settings'
 import Today from './screens/Today'
 import { startAutoSync } from './sync/supabase'
 
@@ -36,7 +36,7 @@ export default function App() {
           <Route path="/" element={<Today />} />
           <Route path="/history" element={<History />} />
           <Route path="/stats" element={<Suspense fallback={null}><Stats /></Suspense>} />
-          <Route path="/settings" element={<Placeholder title="nav.settings" />} />
+          <Route path="/settings" element={<Settings />} />
           <Route path="/log" element={<LogSheet />} />
           <Route path="/log/:id" element={<LogSheet />} />
           <Route path="*" element={<Navigate to="/" replace />} />
