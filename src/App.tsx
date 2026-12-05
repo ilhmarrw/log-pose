@@ -4,6 +4,7 @@ import Login from './auth/Login'
 import { useAuthSession } from './auth/useAuthSession'
 import TabBar from './components/TabBar'
 import { useT } from './i18n/useT'
+import LogSheet from './screens/LogSheet'
 import Placeholder from './screens/Placeholder'
 import { startAutoSync } from './sync/supabase'
 
@@ -31,6 +32,8 @@ export default function App() {
           <Route path="/history" element={<Placeholder title="nav.history" />} />
           <Route path="/stats" element={<Placeholder title="nav.stats" />} />
           <Route path="/settings" element={<Placeholder title="nav.settings" />} />
+          <Route path="/log" element={<LogSheet />} />
+          <Route path="/log/:id" element={<LogSheet />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </div>
