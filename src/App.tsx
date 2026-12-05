@@ -4,8 +4,10 @@ import Login from './auth/Login'
 import { useAuthSession } from './auth/useAuthSession'
 import TabBar from './components/TabBar'
 import { useT } from './i18n/useT'
+import History from './screens/History'
 import LogSheet from './screens/LogSheet'
 import Placeholder from './screens/Placeholder'
+import Today from './screens/Today'
 import { startAutoSync } from './sync/supabase'
 
 export default function App() {
@@ -28,8 +30,8 @@ export default function App() {
     <BrowserRouter>
       <div className="pb-[calc(4.5rem+env(safe-area-inset-bottom))]">
         <Routes>
-          <Route path="/" element={<Placeholder title="nav.today" />} />
-          <Route path="/history" element={<Placeholder title="nav.history" />} />
+          <Route path="/" element={<Today />} />
+          <Route path="/history" element={<History />} />
           <Route path="/stats" element={<Placeholder title="nav.stats" />} />
           <Route path="/settings" element={<Placeholder title="nav.settings" />} />
           <Route path="/log" element={<LogSheet />} />

@@ -17,3 +17,6 @@ export const addDays = (d: ISODate, n: number): ISODate => fromUtc(toUtc(d) + n 
 export const dayIndex = (d: ISODate): number => (new Date(toUtc(d)).getUTCDay() + 6) % 7
 
 export const weekStart = (d: ISODate): ISODate => addDays(d, -dayIndex(d))
+
+/** Calendar days from a to b (negative when b is earlier). */
+export const diffDays = (a: ISODate, b: ISODate): number => Math.round((toUtc(b) - toUtc(a)) / DAY_MS)
