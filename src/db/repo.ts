@@ -17,7 +17,7 @@ export function onLocalWrite(cb: () => void): () => void {
   return () => listeners.delete(cb)
 }
 
-const notify = () => listeners.forEach((cb) => cb())
+export const notifyLocalWrite = () => listeners.forEach((cb) => cb())
 
 // The server drops any update whose updated_at is not newer than the stored one,
 // so two saves in the same millisecond must still get increasing stamps.
@@ -53,7 +53,7 @@ export async function saveSession(draft: SessionDraft, id?: string): Promise<Ses
     await db.sessions.put(next)
     return next
   })
-  notify()
+  notifyLocalWrite()
   return row
 }
 
@@ -64,7 +64,7 @@ export async function saveGoal(draft: GoalDraft, id?: string): Promise<Goal> {
     await db.goals.put(next)
     return next
   })
-  notify()
+  notifyLocalWrite()
   return row
 }
 
@@ -75,7 +75,7 @@ export async function deleteSession(id: string): Promise<void> {
     const stamp = nextStamp(prev.updated_at)
     await db.sessions.update(id, { deleted_at: stamp, updated_at: stamp, dirty: 1 })
   })
-  notify()
+  notifyLocalWrite()
 }
 
 export async function pendingCount(): Promise<number> {

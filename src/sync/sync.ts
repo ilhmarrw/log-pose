@@ -29,8 +29,8 @@ function toServer(row: LocalRow): object {
 
 const TIMESTAMPS = ['created_at', 'updated_at', 'deleted_at']
 
-/** Server row → local shape: null columns dropped (except deleted_at), user_id dropped, timestamps in JS format. */
-function fromServer(raw: Record<string, unknown>): LocalRow & { synced_at: string } {
+/** Server or backup row → local shape: null columns dropped (except deleted_at), user_id dropped, timestamps in JS format. */
+export function normalizeRow(raw: Record<string, unknown>): LocalRow & { synced_at: string } {
   const out: Record<string, unknown> = {}
   for (const [k, v] of Object.entries(raw)) {
     if (k === 'user_id') continue
@@ -71,7 +71,7 @@ async function pullTable(remote: Remote, d: LogPoseDb, name: Table): Promise<num
   await d.transaction('rw', table, d.meta, async () => {
     let max = cursor
     for (const raw of rows) {
-      const row = fromServer(raw)
+      const row = normalizeRow(raw)
       if (mergeRow(await table.get(row.id), row) === 'take-remote') await table.put(row)
       if (!max || Date.parse(row.synced_at) > Date.parse(max)) max = row.synced_at
     }
