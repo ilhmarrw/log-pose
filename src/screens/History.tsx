@@ -11,38 +11,42 @@ export default function History() {
   const { t, lang } = useT()
   const data = useData()
 
-  if (!data) return <main className="p-4 text-slate-400">{t('common.loading')}</main>
+  if (!data) return <main className="paper min-h-dvh p-6 font-log text-sepia">{t('common.loading')}</main>
   const weeks = historyWeeks(data.sessions, data.goals, localDate())
 
   return (
-    <main className="mx-auto flex max-w-lg flex-col gap-6 px-4 pt-6">
-      <h1 className="text-2xl font-semibold">{t('nav.history')}</h1>
-      {weeks.length === 0 && <p className="text-slate-400">{t('history.empty')}</p>}
+    <div className="paper min-h-dvh font-log text-ink">
+      <main className="mx-auto flex max-w-lg flex-col px-6 pb-10 pt-10">
+        <p className="text-sm italic tracking-wide text-sepia">{t('history.kicker')}</p>
+        <h1 className="text-5xl leading-tight">{t('nav.history')}</h1>
+        {weeks.length === 0 && <p className="mt-6 text-lg italic text-sepia">{t('history.empty')}</p>}
 
-      {weeks.map((w) => (
-        <section key={w.weekStart} className="flex flex-col gap-2">
-          <header className="flex items-baseline justify-between gap-2">
-            <h2 className="font-semibold">{formatWeek(w.weekStart, lang)}</h2>
-            <span className="text-xs text-slate-400">
+        {weeks.map((w, i) => (
+          <section key={w.weekStart} className="flex flex-col">
+            <div aria-hidden className={`text-center text-faded ${i === 0 ? 'my-5' : 'my-8'}`}>
+              {i === 0 ? '✦ ─────── ⚓ ─────── ✦' : '✦'}
+            </div>
+            <h2 className="text-2xl">{formatWeek(w.weekStart, lang)}</h2>
+            <p className="italic text-sepia">
               {t('history.week', { sessions: w.summary.sessions, km: round1(w.summary.km), load: Math.round(w.summary.load) })}
-            </span>
-          </header>
-          {w.items.map((item) =>
-            item.kind === 'session' ? (
-              <SessionRow key={item.session.id} session={item.session} showDate={formatDay(item.session.date, lang, true)} />
-            ) : (
-              <Link
-                key={`missed-${item.date}`}
-                to={`/log?date=${item.date}&type=easy`}
-                className="flex items-center gap-2 rounded-lg border border-dashed border-slate-700 px-3 py-2.5 text-sm text-slate-500"
-              >
-                <span className="text-xs">{formatDay(item.date, lang, true)}</span>
-                {t('history.missed')}
-              </Link>
-            ),
-          )}
-        </section>
-      ))}
-    </main>
+            </p>
+            {w.items.map((item) =>
+              item.kind === 'session' ? (
+                <SessionRow key={item.session.id} session={item.session} showDate={formatDay(item.session.date, lang, true)} />
+              ) : (
+                <Link
+                  key={`missed-${item.date}`}
+                  to={`/log?date=${item.date}&type=easy`}
+                  className="block border-b border-dashed border-seal/40 py-2 active:bg-ink/5"
+                >
+                  <span className="block text-sm italic text-sepia">{formatDay(item.date, lang, true)}</span>
+                  <span className="text-xl italic text-seal">~ {t('history.missed')} ~</span>
+                </Link>
+              ),
+            )}
+          </section>
+        ))}
+      </main>
+    </div>
   )
 }

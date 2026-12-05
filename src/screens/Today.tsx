@@ -1,5 +1,5 @@
 import { Link } from 'react-router'
-import { sessionFacts } from '../lib/pace'
+import SessionRow from '../components/SessionRow'
 import { useData } from '../hooks/useData'
 import { useT } from '../i18n/useT'
 import { goalForDate, painWarning, runStreak, weekSummaries } from '../lib/analytics'
@@ -86,21 +86,7 @@ export default function Today() {
           {todays.length === 0 ? (
             <p className="border-b border-ink/20 py-2 text-lg italic text-sepia">{t('today.empty')}</p>
           ) : (
-            todays.map((s) => {
-              const [first, ...rest] = sessionFacts(s)
-              return (
-                <Link key={s.id} to={`/log/${s.id}`} className="block border-b border-ink/20 py-2 active:bg-ink/5">
-                  <div className="flex items-baseline gap-2 text-xl">
-                    <span className={s.status === 'skipped' ? 'text-sepia line-through' : ''}>{t(`type.${s.type}`)}</span>
-                    {s.status !== 'done' && <span className="text-sm italic text-seal">({t(`status.${s.status}`)})</span>}
-                    <span className="mb-1.5 flex-1 border-b-2 border-dotted border-faded" />
-                    {first && <span className="text-lg">{first}</span>}
-                  </div>
-                  {rest.length > 0 && <p className="text-sm text-sepia">{rest.join(' · ')}</p>}
-                  {s.notes && <p className="truncate text-sm italic text-sepia">“{s.notes}”</p>}
-                </Link>
-              )
-            })
+            todays.map((s) => <SessionRow key={s.id} session={s} />)
           )}
         </section>
 

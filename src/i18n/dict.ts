@@ -60,7 +60,8 @@ const id = {
   'part.knee': 'lutut',
   'part.calf': 'betis',
 
-  'history.empty': 'Belum ada catatan. Mulai dari tombol Log latihan.',
+  'history.kicker': 'Lembaran log terdahulu',
+  'history.empty': 'Buku log masih kosong. Mulai dengan segel Log.',
   'history.missed': 'Lari terlewat',
   'history.week': '{sessions} sesi · {km} km · load {load}',
 
@@ -233,7 +234,8 @@ const en: Record<Key, string> = {
   'part.knee': 'Knee',
   'part.calf': 'Calf',
 
-  'history.empty': 'Nothing logged yet. Start with Log training.',
+  'history.kicker': 'Earlier pages of the log',
+  'history.empty': 'The logbook is empty. Start with the Log seal.',
   'history.missed': 'Missed run',
   'history.week': '{sessions} sessions · {km} km · load {load}',
 
