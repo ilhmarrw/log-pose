@@ -1,7 +1,40 @@
+import { useEffect } from 'react'
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router'
+import Login from './auth/Login'
+import { useAuthSession } from './auth/useAuthSession'
+import TabBar from './components/TabBar'
+import { useT } from './i18n/useT'
+import Placeholder from './screens/Placeholder'
+import { startAutoSync } from './sync/supabase'
+
 export default function App() {
+  const { session, loading } = useAuthSession()
+  const { t } = useT()
+  const userId = session?.user.id
+
+  // Keyed on the user, not the session object, so token refreshes don't restart sync.
+  useEffect(() => {
+    if (!userId) return
+    return startAutoSync()
+  }, [userId])
+
+  if (loading) {
+    return <main className="grid min-h-dvh place-items-center text-slate-400">{t('common.loading')}</main>
+  }
+  if (!session) return <Login />
+
   return (
-    <main className="grid min-h-dvh place-items-center bg-slate-900 text-slate-100">
-      <h1 className="text-2xl font-semibold">Log Pose</h1>
-    </main>
+    <BrowserRouter>
+      <div className="pb-[calc(4.5rem+env(safe-area-inset-bottom))]">
+        <Routes>
+          <Route path="/" element={<Placeholder title="nav.today" />} />
+          <Route path="/history" element={<Placeholder title="nav.history" />} />
+          <Route path="/stats" element={<Placeholder title="nav.stats" />} />
+          <Route path="/settings" element={<Placeholder title="nav.settings" />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </div>
+      <TabBar />
+    </BrowserRouter>
   )
 }
