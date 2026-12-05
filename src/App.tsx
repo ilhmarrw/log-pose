@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router'
 import Login from './auth/Login'
 import { useAuthSession } from './auth/useAuthSession'
@@ -9,6 +9,9 @@ import LogSheet from './screens/LogSheet'
 import Placeholder from './screens/Placeholder'
 import Today from './screens/Today'
 import { startAutoSync } from './sync/supabase'
+
+// Recharts is the bulk of the bundle; keep it out of the first load.
+const Stats = lazy(() => import('./screens/Stats'))
 
 export default function App() {
   const { session, loading } = useAuthSession()
@@ -32,7 +35,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Today />} />
           <Route path="/history" element={<History />} />
-          <Route path="/stats" element={<Placeholder title="nav.stats" />} />
+          <Route path="/stats" element={<Suspense fallback={null}><Stats /></Suspense>} />
           <Route path="/settings" element={<Placeholder title="nav.settings" />} />
           <Route path="/log" element={<LogSheet />} />
           <Route path="/log/:id" element={<LogSheet />} />
