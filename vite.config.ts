@@ -10,7 +10,7 @@ export default defineConfig({
     tailwindcss(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['logo.svg', 'apple-touch-icon-180x180.png'],
+      includeAssets: ['logo.svg', 'apple-touch-icon-180x180.png', 'fonts/*.woff2'],
       manifest: {
         name: 'Log Pose',
         short_name: 'LogPose',
