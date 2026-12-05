@@ -16,20 +16,24 @@ import { TYPES, type Category, type RunType, type SessionType } from '../lib/typ
 import { filterKind, paceRows, parseFilter, parseRange, RANGES, rangeStart, weekRows } from './statsData'
 import { formatDay, formatWeek } from './summary'
 
-// Validated categorical order (dark surface #0f172a); each entity keeps its slot whatever the filter shows.
-const SERIES = ['#338ced', '#e76624', '#00a888', '#d28e05', '#e24d8b']
+// Validated categorical order (parchment surface #efe2c4, adjacent pairs incl. CVD); each entity keeps its slot whatever the filter shows.
+// Seal red stays out of the series: it is reserved for warnings.
+const SERIES = ['#1d6fa0', '#b5651d', '#8a3d73', '#4f8a2a', '#7a4fb0']
 const CATS = Object.keys(TYPES) as Category[]
 const CAT_COLOR = Object.fromEntries(CATS.map((c, i) => [c, SERIES[i]])) as Record<Category, string>
 const RUN_COLOR = Object.fromEntries(TYPES.run.map((r, i) => [r, SERIES[i]])) as Record<RunType, string>
-const WARN = '#fbb315'
-const SURFACE = '#0f172a'
-const MUTED = '#94a3b8'
+const WARN = '#9b2b22'
+const SURFACE = '#efe2c4'
+const MUTED = '#7a5a3a'
+const RULE = 'rgb(59 42 26 / 0.15)'
+const AXIS = '#a08660'
+const TICK = { fill: MUTED, fontSize: 13, fontFamily: "'IM Fell English', Georgia, serif" }
 
 const round1 = (v: unknown) => (typeof v === 'number' ? Math.round(v * 10) / 10 : (v as ReactNode))
 
-const grid = <CartesianGrid stroke="#1e293b" vertical={false} />
+const grid = <CartesianGrid stroke={RULE} vertical={false} />
 const yAxis = (props: Partial<React.ComponentProps<typeof YAxis>> = {}) => (
-  <YAxis width={36} tick={{ fill: MUTED, fontSize: 12 }} stroke="#334155" tickLine={false} allowDecimals={false} {...props} />
+  <YAxis width={36} tick={TICK} stroke={AXIS} tickLine={false} allowDecimals={false} {...props} />
 )
 const line = (key: string, color: string, name: string) => (
   <Line key={key} dataKey={key} name={name} stroke={color} strokeWidth={2} dot={{ r: 4, fill: color, strokeWidth: 0 }} connectNulls />
@@ -47,7 +51,7 @@ export default function Stats() {
   const set = (key: 'f' | 'r', value: string) =>
     setParams((p) => { p.set(key, value); return p }, { replace: true })
 
-  if (!data) return <main className="p-4 text-slate-400">{t('common.loading')}</main>
+  if (!data) return <main className="paper min-h-dvh p-6 font-log text-sepia">{t('common.loading')}</main>
 
   const today = localDate()
   const filtered = applyFilter(data.sessions, f)
@@ -67,8 +71,8 @@ export default function Stats() {
       <XAxis
         dataKey={key}
         tickFormatter={(d: string) => day(d) + (flagged.has(d) ? ' ⚠' : '')}
-        tick={{ fill: MUTED, fontSize: 12 }}
-        stroke="#334155"
+        tick={TICK}
+        stroke={AXIS}
         tickLine={false}
         minTickGap={12}
       />
@@ -76,10 +80,10 @@ export default function Stats() {
   }
   const tip = (label: 'week' | 'date', value: (v: unknown) => ReactNode = round1) => (
     <Tooltip
-      cursor={label === 'week' ? { fill: '#1e293b' } : { stroke: '#334155' }}
-      contentStyle={{ background: '#1e293b', border: 'none', borderRadius: 8 }}
-      labelStyle={{ color: MUTED }}
-      itemStyle={{ color: '#e2e8f0' }}
+      cursor={label === 'week' ? { fill: 'rgb(59 42 26 / 0.08)' } : { stroke: AXIS }}
+      contentStyle={{ background: '#f4ead2', border: `1px solid ${AXIS}`, borderRadius: 6, fontFamily: TICK.fontFamily }}
+      labelStyle={{ color: MUTED, fontStyle: 'italic' }}
+      itemStyle={{ color: '#3b2a1a' }}
       formatter={(v) => value(v)}
       labelFormatter={(l, payload) => {
         if (label === 'week') return formatWeek(String(l), lang)
@@ -207,38 +211,43 @@ export default function Stats() {
   }
 
   return (
-    <main className="mx-auto flex max-w-lg flex-col gap-4 px-4 pt-6">
-      <h1 className="text-2xl font-semibold">{t('nav.stats')}</h1>
-      <div className="flex flex-wrap gap-2">
-        <select
-          aria-label={t('stats.filter')}
-          value={f}
-          onChange={(e) => set('f', e.target.value)}
-          className="min-w-0 flex-1 rounded-lg bg-slate-800 px-3 py-2"
-        >
-          <option value="all">{t('stats.all')}</option>
-          <optgroup label={t('stats.categories')}>
-            {CATS.map((c) => <option key={c} value={`cat:${c}`}>{t(`cat.${c}`)}</option>)}
-          </optgroup>
-          <optgroup label={t('stats.types')}>
-            {CATS.flatMap((c) => TYPES[c]).map((ty) => <option key={ty} value={`type:${ty}`}>{t(`type.${ty}`)}</option>)}
-          </optgroup>
-        </select>
-        <div className="flex rounded-lg bg-slate-800 p-0.5">
-          {RANGES.map((r) => (
-            <button
-              key={r}
-              type="button"
-              aria-pressed={r === range}
-              onClick={() => set('r', r)}
-              className={`rounded-md px-3 py-1.5 text-sm ${r === range ? 'bg-slate-600 font-medium' : 'text-slate-400'}`}
-            >
-              {t(`stats.range.${r}`)}
-            </button>
-          ))}
+    <div className="paper min-h-dvh font-log text-ink">
+      <main className="mx-auto flex max-w-lg flex-col gap-4 px-6 pb-10 pt-10">
+        <div>
+          <p className="text-sm italic tracking-wide text-sepia">{t('stats.kicker')}</p>
+          <h1 className="text-5xl leading-tight">{t('nav.stats')}</h1>
         </div>
-      </div>
-      {charts}
-    </main>
+        <div className="flex flex-wrap gap-2">
+          <select
+            aria-label={t('stats.filter')}
+            value={f}
+            onChange={(e) => set('f', e.target.value)}
+            className="min-w-0 flex-1 rounded-md border border-faded bg-transparent px-3 py-2 text-lg outline-none focus-visible:ring-2 focus-visible:ring-seal/50 [&_optgroup]:bg-ink [&_optgroup]:text-parchment [&_option]:bg-ink [&_option]:text-parchment"
+          >
+            <option value="all">{t('stats.all')}</option>
+            <optgroup label={t('stats.categories')}>
+              {CATS.map((c) => <option key={c} value={`cat:${c}`}>{t(`cat.${c}`)}</option>)}
+            </optgroup>
+            <optgroup label={t('stats.types')}>
+              {CATS.flatMap((c) => TYPES[c]).map((ty) => <option key={ty} value={`type:${ty}`}>{t(`type.${ty}`)}</option>)}
+            </optgroup>
+          </select>
+          <div className="flex rounded-md border border-faded p-0.5">
+            {RANGES.map((r) => (
+              <button
+                key={r}
+                type="button"
+                aria-pressed={r === range}
+                onClick={() => set('r', r)}
+                className={`rounded px-3 py-1.5 ${r === range ? 'bg-ink text-parchment' : 'text-sepia'}`}
+              >
+                {t(`stats.range.${r}`)}
+              </button>
+            ))}
+          </div>
+        </div>
+        {charts}
+      </main>
+    </div>
   )
 }

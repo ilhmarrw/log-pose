@@ -65,6 +65,7 @@ const id = {
   'history.missed': 'Lari terlewat',
   'history.week': '{sessions} sesi · {km} km · load {load}',
 
+  'stats.kicker': 'Peta pelayaran',
   'stats.filter': 'Filter',
   'stats.all': 'Semua latihan',
   'stats.categories': 'Kategori',
@@ -239,6 +240,7 @@ const en: Record<Key, string> = {
   'history.missed': 'Missed run',
   'history.week': '{sessions} sessions · {km} km · load {load}',
 
+  'stats.kicker': 'Charts of the voyage',
   'stats.filter': 'Filter',
   'stats.all': 'All training',
   'stats.categories': 'Categories',

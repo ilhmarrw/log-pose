@@ -17,10 +17,10 @@ export default function Chart({ title, legend, empty, note, children }: {
 }) {
   const { t } = useT()
   return (
-    <section className="flex flex-col gap-2 rounded-xl bg-slate-900 p-4">
-      <h2 className="font-semibold">{title}</h2>
+    <section className="flex flex-col gap-2 rounded-lg border border-faded p-4">
+      <h2 className="text-xl">{title}</h2>
       {!empty && legend && legend.length > 1 && (
-        <ul className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-slate-300">
+        <ul className="flex flex-wrap gap-x-3 gap-y-1 text-sm text-sepia">
           {legend.map((l) => (
             <li key={l.label} className="flex items-center gap-1.5">
               <span
@@ -33,13 +33,13 @@ export default function Chart({ title, legend, empty, note, children }: {
         </ul>
       )}
       {empty ? (
-        <p className="py-8 text-center text-sm text-slate-500">{t('stats.empty')}</p>
+        <p className="py-8 text-center italic text-sepia">{t('stats.empty')}</p>
       ) : (
         <div className="h-52">
           <ResponsiveContainer>{children}</ResponsiveContainer>
         </div>
       )}
-      {!empty && note && <p className="text-xs text-slate-400">{note}</p>}
+      {!empty && note && <p className="text-sm italic text-seal">{note}</p>}
     </section>
   )
 }
