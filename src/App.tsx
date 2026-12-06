@@ -25,7 +25,7 @@ export default function App() {
   }, [userId])
 
   if (loading) {
-    return <main className="grid min-h-dvh place-items-center text-slate-400">{t('common.loading')}</main>
+    return <main className="paper grid min-h-dvh place-items-center font-log text-lg italic text-sepia">{t('common.loading')}</main>
   }
   if (!session) return <Login />
 
