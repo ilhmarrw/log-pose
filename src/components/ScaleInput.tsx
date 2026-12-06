@@ -25,9 +25,7 @@ export default function ScaleInput({ min, max, value, onChange, label }: Props) 
             role="radio"
             aria-checked={selected}
             onClick={() => onChange(selected ? undefined : v)}
-            className={`rounded-md py-2 text-sm font-medium ${
-              selected ? 'bg-sky-500 text-slate-950' : 'bg-slate-800 text-slate-300'
-            }`}
+            className="chip py-2 tabular-nums"
           >
             {v}
           </button>

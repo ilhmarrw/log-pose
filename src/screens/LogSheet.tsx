@@ -1,5 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { useLocation, useNavigate, useParams, useSearchParams } from 'react-router'
+import AnchorIcon from '../components/AnchorIcon'
 import Field from '../components/Field'
 import ScaleInput from '../components/ScaleInput'
 import TypePicker from '../components/TypePicker'
@@ -11,9 +12,6 @@ import { formatPace, paceSecPerKm, parseDuration } from '../lib/pace'
 import { isRun, needsPain, needsRpe, type Status } from '../lib/types'
 import { isISODate, type Errors } from '../lib/validate'
 import { emptyForm, fromSession, toDraft, type FormState } from './logForm'
-
-const input =
-  'w-full rounded-lg border border-slate-700 bg-slate-800 px-3 py-2.5 text-base text-slate-100 outline-none focus:border-sky-400'
 
 const STATUSES: Status[] = ['done', 'modified', 'skipped']
 
@@ -74,31 +72,33 @@ export default function LogSheet() {
   }
 
   const header = (
-    <header className="sticky top-0 z-10 flex items-center justify-between border-b border-slate-800 bg-slate-900/95 px-4 py-3 backdrop-blur">
-      <h1 className="text-lg font-semibold">{t(id ? 'form.title_edit' : 'form.title_new')}</h1>
-      <button type="button" onClick={close} aria-label={t('common.close')} className="p-1 text-2xl leading-none text-slate-400">
+    <header className="sticky top-0 z-10 flex items-center justify-between border-b-[3px] border-double border-faded bg-parchment-deep/95 px-6 py-3 backdrop-blur">
+      <h1 className="text-2xl">{t(id ? 'form.title_edit' : 'form.title_new')}</h1>
+      <button type="button" onClick={close} aria-label={t('common.close')} className="p-1 text-3xl leading-none text-sepia">
         ×
       </button>
     </header>
   )
 
   const shell = (body: ReactNode) => (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-900 pb-[env(safe-area-inset-bottom)]">
+    <div className="paper fixed inset-0 z-50 overflow-y-auto pb-[env(safe-area-inset-bottom)] font-log text-ink">
       {header}
-      <div className="mx-auto max-w-lg px-4 py-4">{body}</div>
+      <div className="mx-auto max-w-lg px-6 py-5">{body}</div>
     </div>
   )
 
-  if (notFound) return shell(<p className="text-slate-400">{t('form.not_found')}</p>)
-  if (!form) return shell(<p className="text-slate-400">{t('common.loading')}</p>)
+  if (notFound) return shell(<p className="italic text-sepia">{t('form.not_found')}</p>)
+  if (!form) return shell(<p className="italic text-sepia">{t('common.loading')}</p>)
 
   if (savedNew) {
     return shell(
       <div className="flex flex-col gap-3 pt-8 text-center">
-        <p className="text-xl font-semibold text-emerald-400">{t('form.saved')}</p>
+        <div className="mx-auto mb-4 grid size-28 -rotate-12 place-items-center rounded-full border-4 border-double border-seal font-pirate text-2xl text-seal">
+          <span><AnchorIcon /> {t('form.saved')}</span>
+        </div>
         <button
           type="button"
-          className="rounded-lg bg-sky-500 py-3 font-semibold text-slate-950"
+          className="btn-primary py-3"
           onClick={() => {
             setForm(emptyForm(form.date))
             setSavedNew(false)
@@ -106,7 +106,7 @@ export default function LogSheet() {
         >
           {t('form.another')}
         </button>
-        <button type="button" className="rounded-lg bg-slate-800 py-3" onClick={close}>
+        <button type="button" className="btn py-3" onClick={close}>
           {t('form.finish')}
         </button>
       </div>,
@@ -130,7 +130,7 @@ export default function LogSheet() {
       noValidate
     >
       <Field label={t('field.date')} error={errors.date} required>
-        <input className={input} type="date" max={today} value={form.date} onChange={(e) => set('date', e.target.value)} />
+        <input className="field" type="date" max={today} value={form.date} onChange={(e) => set('date', e.target.value)} />
       </Field>
 
       <Field label={t('field.type')} error={errors.type} required>
@@ -147,7 +147,7 @@ export default function LogSheet() {
                   type="button"
                   aria-pressed={form.status === s}
                   onClick={() => set('status', s)}
-                  className={`rounded-lg py-2 text-sm ${form.status === s ? 'bg-sky-500 font-semibold text-slate-950' : 'bg-slate-800 text-slate-300'}`}
+                  className="chip py-2"
                 >
                   {t(`status.${s}`)}
                 </button>
@@ -158,14 +158,14 @@ export default function LogSheet() {
           {!skipped && (
             <>
               <Field label={t('field.duration_sec')} error={errors.duration_sec} required hint={t('form.duration_hint')}>
-                <input className={input} placeholder="45:00" value={form.duration} onChange={(e) => set('duration', e.target.value)} />
+                <input className="field" placeholder="45:00" value={form.duration} onChange={(e) => set('duration', e.target.value)} />
               </Field>
 
               {run && (
                 <Field label={t('field.distance_km')} error={errors.distance_km} required>
-                  <input className={input} inputMode="decimal" placeholder="5,0" value={form.distance_km} onChange={(e) => set('distance_km', e.target.value)} />
+                  <input className="field" inputMode="decimal" placeholder="5,0" value={form.distance_km} onChange={(e) => set('distance_km', e.target.value)} />
                   {pace !== null && (
-                    <span className="text-sm text-sky-300">
+                    <span className="italic text-sea">
                       {t('field.pace')}: {formatPace(pace)}/km
                     </span>
                   )}
@@ -186,42 +186,42 @@ export default function LogSheet() {
 
               {type === 'jump_rope' && (
                 <Field label={t('field.rounds')} error={errors.rounds}>
-                  <input className={input} inputMode="numeric" value={form.rounds} onChange={(e) => set('rounds', e.target.value)} />
+                  <input className="field" inputMode="numeric" value={form.rounds} onChange={(e) => set('rounds', e.target.value)} />
                 </Field>
               )}
 
               <div className="grid grid-cols-2 gap-3">
                 <Field label={t('field.avg_hr')} error={errors.avg_hr}>
-                  <input className={input} inputMode="numeric" value={form.avg_hr} onChange={(e) => set('avg_hr', e.target.value)} />
+                  <input className="field" inputMode="numeric" value={form.avg_hr} onChange={(e) => set('avg_hr', e.target.value)} />
                 </Field>
                 {run && (
                   <Field label={t('field.cadence')} error={errors.cadence}>
-                    <input className={input} inputMode="numeric" value={form.cadence} onChange={(e) => set('cadence', e.target.value)} />
+                    <input className="field" inputMode="numeric" value={form.cadence} onChange={(e) => set('cadence', e.target.value)} />
                   </Field>
                 )}
               </div>
 
               {run && (
                 <Field label={t('field.elevation_m')} error={errors.elevation_m}>
-                  <input className={input} inputMode="decimal" value={form.elevation_m} onChange={(e) => set('elevation_m', e.target.value)} />
+                  <input className="field" inputMode="decimal" value={form.elevation_m} onChange={(e) => set('elevation_m', e.target.value)} />
                 </Field>
               )}
             </>
           )}
 
           <Field label={t('field.notes')} error={errors.notes} hint={skipped ? t('form.skipped_hint') : undefined}>
-            <textarea className={`${input} min-h-24`} value={form.notes} onChange={(e) => set('notes', e.target.value)} />
+            <textarea className="field min-h-24" value={form.notes} onChange={(e) => set('notes', e.target.value)} />
           </Field>
         </>
       )}
 
       <div className="flex gap-3 pb-4">
         {id && (
-          <button type="button" onClick={remove} className="rounded-lg bg-red-950 px-4 py-3 text-red-300">
+          <button type="button" onClick={remove} className="btn border-seal/60 py-3 text-seal">
             {t('common.delete')}
           </button>
         )}
-        <button type="submit" disabled={saving || type === ''} className="flex-1 rounded-lg bg-sky-500 py-3 font-semibold text-slate-950 disabled:opacity-50">
+        <button type="submit" disabled={saving || type === ''} className="btn-primary flex-1 py-3">
           {saving ? t('common.saving') : t('common.save')}
         </button>
       </div>

@@ -57,7 +57,7 @@
 }
 
 @utility chip {
-  @apply rounded-md border border-faded text-sepia aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-parchment;
+  @apply rounded-md border border-faded text-sepia aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-parchment aria-checked:border-ink aria-checked:bg-ink aria-checked:text-parchment;
 }
 
 :root {

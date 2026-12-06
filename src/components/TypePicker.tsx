@@ -12,7 +12,7 @@ export default function TypePicker({ value, onChange }: Props) {
     <div className="flex flex-col gap-3">
       {(Object.entries(TYPES) as [Category, readonly SessionType[]][]).map(([cat, types]) => (
         <div key={cat}>
-          <p className="mb-1 text-xs uppercase tracking-wide text-slate-500">{t(`cat.${cat}`)}</p>
+          <p className="mb-1 text-sm italic text-sepia">{t(`cat.${cat}`)}</p>
           <div className="flex flex-wrap gap-2">
             {types.map((type) => (
               <button
@@ -20,9 +20,7 @@ export default function TypePicker({ value, onChange }: Props) {
                 type="button"
                 aria-pressed={value === type}
                 onClick={() => onChange(type)}
-                className={`rounded-full px-3 py-1.5 text-sm ${
-                  value === type ? 'bg-sky-500 font-semibold text-slate-950' : 'bg-slate-800 text-slate-300'
-                }`}
+                className="chip rounded-full px-3 py-1.5"
               >
                 {t(`type.${type}`)}
               </button>
