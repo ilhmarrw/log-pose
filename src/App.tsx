@@ -31,7 +31,8 @@ export default function App() {
 
   return (
     <BrowserRouter>
-      <div className="pb-[calc(4.5rem+env(safe-area-inset-bottom))]">
+      {/* Parchment lives here, not per screen, so it also covers the tab-bar padding and the lazy Stats fallback. */}
+      <div className="paper min-h-dvh pb-[calc(4.5rem+env(safe-area-inset-bottom))] font-log text-ink">
         <Routes>
           <Route path="/" element={<Today />} />
           <Route path="/history" element={<History />} />

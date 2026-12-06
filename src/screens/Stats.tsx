@@ -51,7 +51,7 @@ export default function Stats() {
   const set = (key: 'f' | 'r', value: string) =>
     setParams((p) => { p.set(key, value); return p }, { replace: true })
 
-  if (!data) return <main className="paper min-h-dvh p-6 font-log text-sepia">{t('common.loading')}</main>
+  if (!data) return <main className="p-6 text-sepia">{t('common.loading')}</main>
 
   const today = localDate()
   const filtered = applyFilter(data.sessions, f)
@@ -211,43 +211,41 @@ export default function Stats() {
   }
 
   return (
-    <div className="paper min-h-dvh font-log text-ink">
-      <main className="mx-auto flex max-w-lg flex-col gap-4 px-6 pb-10 pt-10">
-        <div>
-          <p className="text-sm italic tracking-wide text-sepia">{t('stats.kicker')}</p>
-          <h1 className="text-5xl leading-tight">{t('nav.stats')}</h1>
+    <main className="mx-auto flex max-w-lg flex-col gap-4 px-6 pb-10 pt-10">
+      <div>
+        <p className="text-sm italic tracking-wide text-sepia">{t('stats.kicker')}</p>
+        <h1 className="text-5xl leading-tight">{t('nav.stats')}</h1>
+      </div>
+      <div className="flex flex-wrap gap-2">
+        <select
+          aria-label={t('stats.filter')}
+          value={f}
+          onChange={(e) => set('f', e.target.value)}
+          className="min-w-40 flex-1 rounded-md border border-faded bg-transparent px-3 py-2 text-lg outline-none focus-visible:ring-2 focus-visible:ring-seal [&_optgroup]:bg-ink [&_optgroup]:text-parchment [&_option]:bg-ink [&_option]:text-parchment"
+        >
+          <option value="all">{t('stats.all')}</option>
+          <optgroup label={t('stats.categories')}>
+            {CATS.map((c) => <option key={c} value={`cat:${c}`}>{t(`cat.${c}`)}</option>)}
+          </optgroup>
+          <optgroup label={t('stats.types')}>
+            {CATS.flatMap((c) => TYPES[c]).map((ty) => <option key={ty} value={`type:${ty}`}>{t(`type.${ty}`)}</option>)}
+          </optgroup>
+        </select>
+        <div className="flex rounded-md border border-faded p-0.5">
+          {RANGES.map((r) => (
+            <button
+              key={r}
+              type="button"
+              aria-pressed={r === range}
+              onClick={() => set('r', r)}
+              className={`rounded px-3 py-1.5 ${r === range ? 'bg-ink text-parchment' : 'text-sepia'}`}
+            >
+              {t(`stats.range.${r}`)}
+            </button>
+          ))}
         </div>
-        <div className="flex flex-wrap gap-2">
-          <select
-            aria-label={t('stats.filter')}
-            value={f}
-            onChange={(e) => set('f', e.target.value)}
-            className="min-w-0 flex-1 rounded-md border border-faded bg-transparent px-3 py-2 text-lg outline-none focus-visible:ring-2 focus-visible:ring-seal/50 [&_optgroup]:bg-ink [&_optgroup]:text-parchment [&_option]:bg-ink [&_option]:text-parchment"
-          >
-            <option value="all">{t('stats.all')}</option>
-            <optgroup label={t('stats.categories')}>
-              {CATS.map((c) => <option key={c} value={`cat:${c}`}>{t(`cat.${c}`)}</option>)}
-            </optgroup>
-            <optgroup label={t('stats.types')}>
-              {CATS.flatMap((c) => TYPES[c]).map((ty) => <option key={ty} value={`type:${ty}`}>{t(`type.${ty}`)}</option>)}
-            </optgroup>
-          </select>
-          <div className="flex rounded-md border border-faded p-0.5">
-            {RANGES.map((r) => (
-              <button
-                key={r}
-                type="button"
-                aria-pressed={r === range}
-                onClick={() => set('r', r)}
-                className={`rounded px-3 py-1.5 ${r === range ? 'bg-ink text-parchment' : 'text-sepia'}`}
-              >
-                {t(`stats.range.${r}`)}
-              </button>
-            ))}
-          </div>
-        </div>
-        {charts}
-      </main>
-    </div>
+      </div>
+      {charts}
+    </main>
   )
 }

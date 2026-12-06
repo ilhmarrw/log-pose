@@ -40,7 +40,7 @@
 }
 
 @utility field {
-  @apply w-full rounded-md border border-faded bg-parchment-deep/60 px-3 py-2.5 font-log text-lg text-ink outline-none placeholder:text-sepia/50 focus:border-seal;
+  @apply w-full rounded-md border border-faded bg-parchment-deep/60 px-3 py-2.5 font-log text-lg text-ink outline-none placeholder:text-sepia focus:border-seal focus-visible:ring-2 focus-visible:ring-seal;
 
   /* The page keeps color-scheme dark (dark native popups), which paints this icon white: darken it for the parchment field. */
   &::-webkit-calendar-picker-indicator {

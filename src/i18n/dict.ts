@@ -222,7 +222,7 @@ const en: Record<Key, string> = {
   'today.runs': 'Runs',
   'today.km': 'Km',
   'today.load': 'Load',
-  'today.streak': '{n} weeks unbroken at sea.',
+  'today.streak': 'Weeks unbroken at sea: {n}.',
   'today.big_goal': 'Voyage to {km} km',
   'today.longest': 'Longest {km} km',
   'today.days_left': '{n} days left',

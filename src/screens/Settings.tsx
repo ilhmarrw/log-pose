@@ -248,18 +248,16 @@ export default function Settings() {
   const { t } = useT()
   const data = useData()
   return (
-    <div className="paper min-h-dvh font-log text-ink">
-      <main className="mx-auto flex max-w-lg flex-col gap-4 px-6 pb-10 pt-10">
-        <div>
-          <p className="text-sm italic tracking-wide text-sepia">{t('settings.kicker')}</p>
-          <h1 className="text-5xl leading-tight">{t('nav.settings')}</h1>
-        </div>
-        <Language />
-        {data ? <GoalEditor goals={data.goals} /> : <p className="italic text-sepia">{t('common.loading')}</p>}
-        <SyncStatus />
-        <Backup />
-        <Account />
-      </main>
-    </div>
+    <main className="mx-auto flex max-w-lg flex-col gap-4 px-6 pb-10 pt-10">
+      <div>
+        <p className="text-sm italic tracking-wide text-sepia">{t('settings.kicker')}</p>
+        <h1 className="text-5xl leading-tight">{t('nav.settings')}</h1>
+      </div>
+      <Language />
+      {data ? <GoalEditor goals={data.goals} /> : <p className="italic text-sepia">{t('common.loading')}</p>}
+      <SyncStatus />
+      <Backup />
+      <Account />
+    </main>
   )
 }

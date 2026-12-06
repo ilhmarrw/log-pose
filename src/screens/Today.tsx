@@ -1,4 +1,5 @@
 import { Link } from 'react-router'
+import AnchorIcon from '../components/AnchorIcon'
 import SessionRow from '../components/SessionRow'
 import { useData } from '../hooks/useData'
 import { useT } from '../i18n/useT'
@@ -48,7 +49,7 @@ export default function Today() {
   const data = useData()
   const today = localDate()
 
-  if (!data) return <main className="paper min-h-dvh p-6 font-log text-sepia">{t('common.loading')}</main>
+  if (!data) return <main className="p-6 text-sepia">{t('common.loading')}</main>
   const { sessions, goals } = data
 
   const goal = goalForDate(goals, today)
@@ -65,80 +66,21 @@ export default function Today() {
   ] as const
 
   return (
-    <div className="paper min-h-dvh font-log text-ink">
-      <main className="mx-auto flex max-w-lg flex-col px-6 pb-28 pt-10">
-        <p className="text-sm italic tracking-wide text-sepia">{t('today.kicker')}</p>
-        <h1 className="text-5xl leading-tight">{formatDay(today, lang, true)}</h1>
-        {goal?.run_days.includes(dayIndex(today)) && <p className="mt-1 italic text-seal">~ {t('today.run_day')} ~</p>}
-        <div aria-hidden className="my-5 text-center text-faded">✦ ─────── ⚓ ─────── ✦</div>
+    <main className="mx-auto flex max-w-lg flex-col px-6 pb-28 pt-10">
+      <p className="text-sm italic tracking-wide text-sepia">{t('today.kicker')}</p>
+      <h1 className="text-5xl leading-tight">{formatDay(today, lang, true)}</h1>
+      {goal?.run_days.includes(dayIndex(today)) && <p className="mt-1 italic text-seal">~ {t('today.run_day')} ~</p>}
+      <div aria-hidden className="my-5 text-center text-faded">✦ ─────── <AnchorIcon /> ─────── ✦</div>
 
-        <div className="flex flex-col gap-3">
-          {pain && (
-            <p role="alert" className={note}>
-              {t(pain.reason === 'high' ? 'warn.pain_high' : 'warn.pain_rising', { part: t(`part.${pain.part}`) })}
-            </p>
-          )}
-          {week.loadFlag && <p className={note}>{t('warn.load')}</p>}
-          {week.volumeFlag && <p className={note}>{t('warn.volume')}</p>}
-        </div>
-
-        <section className="mt-2">
-          {todays.length === 0 ? (
-            <p className="border-b border-ink/20 py-2 text-lg italic text-sepia">{t('today.empty')}</p>
-          ) : (
-            todays.map((s) => <SessionRow key={s.id} session={s} />)
-          )}
-        </section>
-
-        <h2 className="mt-8 text-2xl">{t('today.this_week')}</h2>
-        {streak > 0 && <p className="italic text-sepia">{t('today.streak', { n: streak })}</p>}
-        <dl className="mt-3 flex flex-col gap-3 text-lg">
-          {tallies.map(([label, n, target]) => (
-            <div key={label} className="flex items-center gap-3">
-              <dt className="w-20">{label}</dt>
-              <dd className="flex flex-1 items-center justify-between gap-2">
-                <Tally n={n} target={target} />
-                <span className="tabular-nums">
-                  {n}
-                  {target !== undefined && <span className="text-faded"> / {target}</span>}
-                </span>
-              </dd>
-            </div>
-          ))}
-          <div className="flex items-baseline gap-3">
-            <dt className="w-20">{t('today.km')}</dt>
-            <dd className="tabular-nums">
-              {round1(week.km)}
-              {goal?.km_per_week !== undefined && <span className="text-faded"> / {goal.km_per_week}</span>}
-            </dd>
-          </div>
-          <div className="flex items-baseline gap-3">
-            <dt className="w-20">{t('today.load')}</dt>
-            <dd className="tabular-nums">{Math.round(week.load)}</dd>
-          </div>
-        </dl>
-
-        {big && (
-          <section className="mt-8 rounded-lg border border-faded bg-parchment-deep/50 p-4">
-            <div className="flex items-baseline justify-between">
-              <h2 className="text-2xl">{t('today.big_goal', { km: big.targetKm })}</h2>
-              {big.daysLeft !== null && (
-                <span className={`text-sm ${big.daysLeft < 0 ? 'text-seal' : 'text-sepia'}`}>
-                  {big.daysLeft < 0 ? t('today.overdue', { n: -big.daysLeft }) : t('today.days_left', { n: big.daysLeft })}
-                </span>
-              )}
-            </div>
-            <VoyageRoute pct={big.pct} />
-            <p className="text-sm italic text-sepia">{t('today.longest', { km: round1(big.longestKm) })}</p>
-          </section>
+      <div className="flex flex-col gap-3">
+        {pain && (
+          <p role="alert" className={note}>
+            {t(pain.reason === 'high' ? 'warn.pain_high' : 'warn.pain_rising', { part: t(`part.${pain.part}`) })}
+          </p>
         )}
-
-        {!goal && (
-          <Link to="/settings" className="mt-8 italic text-sepia underline">
-            {t('today.no_goal')}
-          </Link>
-        )}
-      </main>
+        {week.loadFlag && <p className={note}>{t('warn.load')}</p>}
+        {week.volumeFlag && <p className={note}>{t('warn.volume')}</p>}
+      </div>
 
       {/* Pinned to the right edge of the max-w-lg column, not the viewport, so it stays near the content on wide screens. */}
       <Link
@@ -148,6 +90,63 @@ export default function Today() {
       >
         Log
       </Link>
-    </div>
+
+      <section className="mt-2">
+        {todays.length === 0 ? (
+          <p className="border-b border-ink/20 py-2 text-lg italic text-sepia">{t('today.empty')}</p>
+        ) : (
+          todays.map((s) => <SessionRow key={s.id} session={s} />)
+        )}
+      </section>
+
+      <h2 className="mt-8 text-2xl">{t('today.this_week')}</h2>
+      {streak > 0 && <p className="italic text-sepia">{t('today.streak', { n: streak })}</p>}
+      <dl className="mt-3 flex flex-col gap-3 text-lg">
+        {tallies.map(([label, n, target]) => (
+          <div key={label} className="flex items-center gap-3">
+            <dt className="w-20">{label}</dt>
+            <dd className="flex flex-1 items-center justify-between gap-2">
+              <Tally n={n} target={target} />
+              <span className="tabular-nums">
+                {n}
+                {target !== undefined && <span className="text-sepia"> / {target}</span>}
+              </span>
+            </dd>
+          </div>
+        ))}
+        <div className="flex items-baseline gap-3">
+          <dt className="w-20">{t('today.km')}</dt>
+          <dd className="tabular-nums">
+            {round1(week.km)}
+            {goal?.km_per_week !== undefined && <span className="text-sepia"> / {goal.km_per_week}</span>}
+          </dd>
+        </div>
+        <div className="flex items-baseline gap-3">
+          <dt className="w-20">{t('today.load')}</dt>
+          <dd className="tabular-nums">{Math.round(week.load)}</dd>
+        </div>
+      </dl>
+
+      {big && (
+        <section className="mt-8 rounded-lg border border-faded bg-parchment-deep/50 p-4">
+          <div className="flex items-baseline justify-between">
+            <h2 className="text-2xl">{t('today.big_goal', { km: big.targetKm })}</h2>
+            {big.daysLeft !== null && (
+              <span className={`text-sm ${big.daysLeft < 0 ? 'text-seal' : 'text-sepia'}`}>
+                {big.daysLeft < 0 ? t('today.overdue', { n: -big.daysLeft }) : t('today.days_left', { n: big.daysLeft })}
+              </span>
+            )}
+          </div>
+          <VoyageRoute pct={big.pct} />
+          <p className="text-sm italic text-sepia">{t('today.longest', { km: round1(big.longestKm) })}</p>
+        </section>
+      )}
+
+      {!goal && (
+        <Link to="/settings" className="mt-8 italic text-sepia underline">
+          {t('today.no_goal')}
+        </Link>
+      )}
+    </main>
   )
 }

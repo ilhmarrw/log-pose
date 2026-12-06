@@ -43,7 +43,7 @@ export default function TabBar() {
               to={tab.to}
               end={tab.to === '/'}
               className={({ isActive }) =>
-                `flex flex-col items-center gap-1 py-2 text-sm ${isActive ? 'text-seal' : 'text-sepia'}`
+                `flex flex-col items-center gap-1 py-2 text-sm ${isActive ? 'text-seal underline decoration-2 underline-offset-4' : 'text-ink'}`
               }
             >
               {tab.icon}
