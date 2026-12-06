@@ -16,17 +16,14 @@ import { supabase, supabaseRemote } from '../sync/supabase'
 import { emptyGoalForm, fromGoal, toGoalDraft, type GoalFormState } from './goalForm'
 import { LOCALE } from './summary'
 
-const input =
-  'w-full rounded-lg border border-slate-700 bg-slate-800 px-3 py-2.5 text-base text-slate-100 outline-none focus:border-sky-400'
-const button = 'rounded-lg bg-slate-800 px-4 py-2.5 font-medium active:bg-slate-700 disabled:opacity-50'
-const primary = 'rounded-lg bg-sky-500 px-4 py-2.5 font-semibold text-slate-950 disabled:opacity-50'
 
 const message = (e: unknown) => (e instanceof Error ? e.message : String(e))
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="flex flex-col gap-3 rounded-xl bg-slate-800/50 p-4">
-      <h2 className="font-semibold">{title}</h2>
+    <section className="flex flex-col gap-3">
+      <div aria-hidden className="my-3 text-center text-faded">✦</div>
+      <h2 className="text-2xl">{title}</h2>
       {children}
     </section>
   )
@@ -40,7 +37,7 @@ function Language() {
       <div className="flex gap-2">
         {langs.map(([l, label]) => (
           <button key={l} type="button" aria-pressed={l === lang} onClick={() => setLang(l)}
-            className={`flex-1 rounded-lg py-2.5 ${l === lang ? 'bg-sky-500 font-semibold text-slate-950' : 'bg-slate-800'}`}>
+            className="chip flex-1 py-2.5 text-lg">
             {label}
           </button>
         ))}
@@ -85,7 +82,7 @@ function GoalEditor({ goals }: { goals: Goal[] }) {
 
   const num = (field: 'runs_per_week' | 'km_per_week' | 'sessions_per_week' | 'big_goal_km', required: boolean) => (
     <Field label={t(`goal.${field}`)} error={errors[field]} required={required}>
-      <input className={input} inputMode="decimal" value={form[field]} onChange={(e) => set(field, e.target.value)} />
+      <input className="field" inputMode="decimal" value={form[field]} onChange={(e) => set(field, e.target.value)} />
     </Field>
   )
 
@@ -94,7 +91,7 @@ function GoalEditor({ goals }: { goals: Goal[] }) {
       <form className="flex flex-col gap-4" onSubmit={(e) => { e.preventDefault(); if (!saving) void save() }}>
         <Field label={t('goal.effective_from')} error={errors.effective_from} required
           hint={t(existing ? 'goal.updates_existing' : 'goal.new_version')}>
-          <input type="date" className={input} value={form.effective_from} onChange={(e) => set('effective_from', e.target.value)} />
+          <input type="date" className="field" value={form.effective_from} onChange={(e) => set('effective_from', e.target.value)} />
         </Field>
         <div className="grid grid-cols-2 gap-3">
           {num('runs_per_week', true)}
@@ -108,7 +105,7 @@ function GoalEditor({ goals }: { goals: Goal[] }) {
               return (
                 <button key={i} type="button" aria-pressed={on}
                   onClick={() => set('run_days', on ? form.run_days.filter((d) => d !== i) : [...form.run_days, i])}
-                  className={`rounded-lg py-2 text-sm ${on ? 'bg-sky-500 font-semibold text-slate-950' : 'bg-slate-800 text-slate-400'}`}>
+                  className="chip py-2">
                   {/* 2026-11-30 is a Monday, matching Mon=0 */}
                   {weekday.format(new Date(Date.UTC(2026, 10, 30 + i)))}
                 </button>
@@ -119,7 +116,7 @@ function GoalEditor({ goals }: { goals: Goal[] }) {
         <div className="grid grid-cols-2 gap-3">
           {num('big_goal_km', false)}
           <Field label={t('goal.big_goal_deadline')} error={errors.big_goal_deadline}>
-            <input type="date" className={input} value={form.big_goal_deadline} onChange={(e) => set('big_goal_deadline', e.target.value)} />
+            <input type="date" className="field" value={form.big_goal_deadline} onChange={(e) => set('big_goal_deadline', e.target.value)} />
           </Field>
         </div>
         <Field label={t('goal.zones')} hint={t('goal.zones_hint')} error={errors.zones}>
@@ -127,19 +124,19 @@ function GoalEditor({ goals }: { goals: Goal[] }) {
             {TYPES.run.map((r) => (
               <div key={r} className="flex flex-col gap-1">
                 <div className="grid grid-cols-[7rem_1fr_1fr] items-center gap-2">
-                  <span className="text-sm text-slate-400">{t(`type.${r}`)}</span>
+                  <span className="text-sepia">{t(`type.${r}`)}</span>
                   {(['min', 'max'] as const).map((side) => (
-                    <input key={side} className={input} inputMode="numeric" placeholder={side === 'min' ? '8:30' : '9:30'}
+                    <input key={side} className="field" inputMode="numeric" placeholder={side === 'min' ? '8:30' : '9:30'}
                       aria-label={`${t(`type.${r}`)} ${side}`} value={form.zones[r][side]}
                       onChange={(e) => set('zones', { ...form.zones, [r]: { ...form.zones[r], [side]: e.target.value } })} />
                   ))}
                 </div>
-                {errors[`zone_${r}`] && <span className="text-xs text-red-400">{t(errors[`zone_${r}`] as Key)}</span>}
+                {errors[`zone_${r}`] && <span className="text-sm text-seal">{t(errors[`zone_${r}`] as Key)}</span>}
               </div>
             ))}
           </div>
         </Field>
-        <button type="submit" disabled={saving} className={primary}>
+        <button type="submit" disabled={saving} className="btn-primary">
           {saving ? t('common.saving') : saved ? t('form.saved') : t('common.save')}
         </button>
       </form>
@@ -172,12 +169,12 @@ function SyncStatus() {
     : t('sync.never')
   return (
     <Section title={t('settings.sync')}>
-      <p className="text-sm text-slate-400">{t('sync.last', { time: last })}</p>
-      <p className="text-sm text-slate-400">{t('sync.pending', { n: pending ?? 0 })}</p>
-      <button type="button" disabled={busy} onClick={run} className={button}>
+      <p className="italic text-sepia">{t('sync.last', { time: last })}</p>
+      <p className="italic text-sepia">{t('sync.pending', { n: pending ?? 0 })}</p>
+      <button type="button" disabled={busy} onClick={run} className="btn">
         {busy ? t('sync.running') : t('sync.now')}
       </button>
-      {result && <p className="text-sm text-slate-300">{result}</p>}
+      {result && <p className="italic">{result}</p>}
     </Section>
   )
 }
@@ -215,13 +212,13 @@ function Backup() {
   return (
     <Section title={t('settings.backup')}>
       <div className="flex gap-2">
-        <button type="button" onClick={download} className={`${button} flex-1`}>{t('backup.export')}</button>
-        <label className={`${button} flex-1 cursor-pointer text-center ${busy ? 'pointer-events-none opacity-50' : ''}`}>
+        <button type="button" onClick={download} className="btn flex-1">{t('backup.export')}</button>
+        <label className={`btn flex-1 cursor-pointer text-center ${busy ? 'pointer-events-none opacity-50' : ''}`}>
           {t('backup.import')}
           <input type="file" accept="application/json,.json" className="sr-only" onChange={(e) => upload(e.currentTarget)} />
         </label>
       </div>
-      {result && <p className="text-sm text-slate-300">{result}</p>}
+      {result && <p className="italic">{result}</p>}
     </Section>
   )
 }
@@ -241,8 +238,8 @@ function Account() {
 
   return (
     <Section title={t('settings.account')}>
-      <button type="button" onClick={logout} className={`${button} text-red-300`}>{t('auth.logout')}</button>
-      {error && <p className="text-sm text-red-400">{error}</p>}
+      <button type="button" onClick={logout} className="btn border-seal/60 text-seal">{t('auth.logout')}</button>
+      {error && <p className="text-seal">{error}</p>}
     </Section>
   )
 }
@@ -251,13 +248,18 @@ export default function Settings() {
   const { t } = useT()
   const data = useData()
   return (
-    <main className="mx-auto flex max-w-lg flex-col gap-4 px-4 pt-6 pb-6">
-      <h1 className="text-2xl font-semibold">{t('nav.settings')}</h1>
-      <Language />
-      {data ? <GoalEditor goals={data.goals} /> : <p className="text-slate-400">{t('common.loading')}</p>}
-      <SyncStatus />
-      <Backup />
-      <Account />
-    </main>
+    <div className="paper min-h-dvh font-log text-ink">
+      <main className="mx-auto flex max-w-lg flex-col gap-4 px-6 pb-10 pt-10">
+        <div>
+          <p className="text-sm italic tracking-wide text-sepia">{t('settings.kicker')}</p>
+          <h1 className="text-5xl leading-tight">{t('nav.settings')}</h1>
+        </div>
+        <Language />
+        {data ? <GoalEditor goals={data.goals} /> : <p className="italic text-sepia">{t('common.loading')}</p>}
+        <SyncStatus />
+        <Backup />
+        <Account />
+      </main>
+    </div>
   )
 }

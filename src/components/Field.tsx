@@ -12,13 +12,13 @@ export default function Field({ label, error, required, hint, children }: {
   const { t } = useT()
   return (
     <div className="flex flex-col gap-1.5">
-      <span className="text-sm text-slate-300">
+      <span className="text-sepia">
         {label}
-        {required ? <span className="text-sky-400"> *</span> : <span className="text-slate-500"> · {t('common.optional')}</span>}
+        {required ? <span className="text-seal"> *</span> : <span className="italic"> · {t('common.optional')}</span>}
       </span>
       {children}
-      {hint && !error && <span className="text-xs text-slate-500">{hint}</span>}
-      {error && <span className="text-xs text-red-400">{t(error as Key)}</span>}
+      {hint && !error && <span className="text-sm italic text-sepia">{hint}</span>}
+      {error && <span className="text-sm text-seal">{t(error as Key)}</span>}
     </div>
   )
 }

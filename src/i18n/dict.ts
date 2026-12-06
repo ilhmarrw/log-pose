@@ -93,6 +93,7 @@ const id = {
   'stats.sessions': 'Sesi',
   'stats.runs': 'Lari',
 
+  'settings.kicker': 'Ruang kapten',
   'settings.language': 'Bahasa',
   'settings.goal': 'Target',
   'settings.sync': 'Sinkronisasi',
@@ -268,6 +269,7 @@ const en: Record<Key, string> = {
   'stats.sessions': 'Sessions',
   'stats.runs': 'Runs',
 
+  'settings.kicker': "Captain's quarters",
   'settings.language': 'Language',
   'settings.goal': 'Goal',
   'settings.sync': 'Sync',

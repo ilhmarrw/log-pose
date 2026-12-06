@@ -39,6 +39,27 @@
   background-attachment: fixed;
 }
 
+@utility field {
+  @apply w-full rounded-md border border-faded bg-parchment-deep/60 px-3 py-2.5 font-log text-lg text-ink outline-none placeholder:text-sepia/50 focus:border-seal;
+
+  /* The page keeps color-scheme dark (dark native popups), which paints this icon white: darken it for the parchment field. */
+  &::-webkit-calendar-picker-indicator {
+    filter: invert(0.75);
+  }
+}
+
+@utility btn {
+  @apply rounded-md border border-ink/40 px-4 py-2.5 text-lg active:bg-ink/10 disabled:opacity-50;
+}
+
+@utility btn-primary {
+  @apply rounded-md bg-seal px-4 py-2.5 text-lg tracking-wide text-parchment shadow-[0_2px_6px_rgb(60_20_10/0.35)] transition active:scale-[0.98] disabled:opacity-50;
+}
+
+@utility chip {
+  @apply rounded-md border border-faded text-sepia aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-parchment;
+}
+
 :root {
   color-scheme: dark;
 }
